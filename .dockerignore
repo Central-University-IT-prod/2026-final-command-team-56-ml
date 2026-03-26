@@ -1,0 +1,33 @@
+# Git
+.git/
+.gitlab/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+
+# Runtime артефакты: на VPS они монтируются volume'ами
+data/
+models/
+
+# Ноутбуки, локальные артефакты, логи
+*.ipynb
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# Документация не нужна внутри runtime-образа
+*.md

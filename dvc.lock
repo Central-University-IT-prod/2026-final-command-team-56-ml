@@ -1,0 +1,128 @@
+schema: '2.0'
+stages:
+  features:
+    cmd: uv run python src/features.py
+    deps:
+    - path: data/final_stats.pkl
+      hash: md5
+      md5: c88b5589d7ad84573d823b22d012214e
+      size: 1041379410
+    - path: data/prod_data1
+      hash: md5
+      md5: 4e5eccb7a00a73a5b905b3219ebd420f.dir
+      size: 9488451600
+      nfiles: 100
+    - path: data/prod_data2
+      hash: md5
+      md5: d4c3f7f62bdf54709fced3b015a72545.dir
+      size: 9485089216
+      nfiles: 100
+    - path: data/prod_data3
+      hash: md5
+      md5: c81ca4a3afe98ed9d4e3083332277331.dir
+      size: 9488609356
+      nfiles: 100
+    - path: data/prod_data4
+      hash: md5
+      md5: c01e857f59b41771e04907d44d06c9de.dir
+      size: 9489281630
+      nfiles: 100
+    - path: data/prod_data5
+      hash: md5
+      md5: b0724402320aac9376c4e14601328ca1.dir
+      size: 9490874011
+      nfiles: 100
+    - path: data/prod_data6
+      hash: md5
+      md5: 4fb00cd0f65bb09c82d8923ec62352ff.dir
+      size: 4556617220
+      nfiles: 48
+    - path: src/features.py
+      hash: md5
+      md5: 4fa02d0cfad3b3bc9b9c660da97ca343
+      size: 29608
+    outs:
+    - path: data/user_features.csv
+      hash: md5
+      md5: 1984c6ebf4233ad3777afa4db3f48efd
+      size: 4364355837
+    - path: models/feature_extractor.joblib
+      hash: md5
+      md5: feb7932938fabfa3034f31776222956a
+      size: 1932
+  clustering:
+    cmd: env ML_OFFLINE_SAMPLE_SIZE=250000 uv run python src/clustering.py
+    deps:
+    - path: data/user_features.csv
+      hash: md5
+      md5: 1984c6ebf4233ad3777afa4db3f48efd
+      size: 4364355837
+    - path: src/clustering.py
+      hash: md5
+      md5: 4f5925c2d95b5641bebb067d13be9b51
+      size: 10516
+    - path: src/runtime_limits.py
+      hash: md5
+      md5: f4299fd4e4cfa51b6a55533d78a99256
+      size: 5979
+    outs:
+    - path: data/user_clusters.csv
+      hash: md5
+      md5: 8236fb92e9f75281651104e8f9e3c639
+      size: 16750017
+    - path: models/cluster_model.joblib
+      hash: md5
+      md5: 4d27bfceac8bf35ae5bc4a7269d9c1fc
+      size: 1004121
+  recommender:
+    cmd: env ML_OFFLINE_SAMPLE_SIZE=250000 uv run python src/recommender.py
+    deps:
+    - path: data/user_clusters.csv
+      hash: md5
+      md5: 8236fb92e9f75281651104e8f9e3c639
+      size: 16750017
+    - path: data/user_features.csv
+      hash: md5
+      md5: 1984c6ebf4233ad3777afa4db3f48efd
+      size: 4364355837
+    - path: models/cluster_model.joblib
+      hash: md5
+      md5: 4d27bfceac8bf35ae5bc4a7269d9c1fc
+      size: 1004121
+    - path: src/recommender.py
+      hash: md5
+      md5: 02f461d00c470b0cc87ab5749a4efb88
+      size: 17795
+    - path: src/runtime_limits.py
+      hash: md5
+      md5: f4299fd4e4cfa51b6a55533d78a99256
+      size: 5979
+    outs:
+    - path: models/recommender.joblib
+      hash: md5
+      md5: 04742c664a1c0b96abba0084d1eec968
+      size: 27241796
+  ranking:
+    cmd: env ML_OFFLINE_SAMPLE_SIZE=250000 uv run python src/ranking_model.py
+    deps:
+    - path: data/user_clusters.csv
+      hash: md5
+      md5: 8236fb92e9f75281651104e8f9e3c639
+      size: 16750017
+    - path: data/user_features.csv
+      hash: md5
+      md5: 1984c6ebf4233ad3777afa4db3f48efd
+      size: 4364355837
+    - path: src/ranking_model.py
+      hash: md5
+      md5: 9e4356fdbfc102b3f885f83a5f32b458
+      size: 64778
+    - path: src/runtime_limits.py
+      hash: md5
+      md5: f4299fd4e4cfa51b6a55533d78a99256
+      size: 5979
+    outs:
+    - path: models/ranking_model.joblib
+      hash: md5
+      md5: 949fe126964ebad373ed15bb4345cf03
+      size: 20732854

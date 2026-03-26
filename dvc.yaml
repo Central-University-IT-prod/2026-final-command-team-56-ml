@@ -1,0 +1,46 @@
+stages:
+  features:
+    cmd: uv run python src/features.py
+    deps:
+      - src/features.py
+      - data/final_stats.pkl
+      - data/prod_data1
+      - data/prod_data2
+      - data/prod_data3
+      - data/prod_data4
+      - data/prod_data5
+      - data/prod_data6
+    outs:
+      - data/user_features.csv
+      - models/feature_extractor.joblib
+
+  clustering:
+    cmd: env ML_OFFLINE_SAMPLE_SIZE=250000 uv run python src/clustering.py
+    deps:
+      - src/clustering.py
+      - src/runtime_limits.py
+      - data/user_features.csv
+    outs:
+      - data/user_clusters.csv
+      - models/cluster_model.joblib
+
+  recommender:
+    cmd: env ML_OFFLINE_SAMPLE_SIZE=250000 uv run python src/recommender.py
+    deps:
+      - src/recommender.py
+      - src/runtime_limits.py
+      - data/user_features.csv
+      - data/user_clusters.csv
+      - models/cluster_model.joblib
+    outs:
+      - models/recommender.joblib
+
+  ranking:
+    cmd: env ML_OFFLINE_SAMPLE_SIZE=250000 uv run python src/ranking_model.py
+    deps:
+      - src/ranking_model.py
+      - src/runtime_limits.py
+      - data/user_features.csv
+      - data/user_clusters.csv
+    outs:
+      - models/ranking_model.joblib

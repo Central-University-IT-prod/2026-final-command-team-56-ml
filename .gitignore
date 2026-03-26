@@ -1,0 +1,62 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Data files (tables, archives)
+*.csv
+*.zip
+*.pkl
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.json
+*.xlsx
+*.xls
+
+# Large data directories
+data/prod_data*/
+data/test_data/
+*.db
+*.sqlite
+
+# Models (large binary files)
+models/*.joblib
+models/*.pkl
+models/*.h5
+*.onnx
+data/online_feedback.joblib
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# Logs
+*.log
+mlruns/
+.mlflow/
+
+# Environment
+.env
+.env.local
+
+# Docker (keep config, ignore runtime)
+*.log

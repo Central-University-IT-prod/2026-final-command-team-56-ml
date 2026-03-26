@@ -1,0 +1,23 @@
+[project]
+name = "prod-final-com-ml"
+version = "0.1.0"
+description = "ML-сервис рекомендаций для дейтинг-сервиса"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0.0",
+    "pandas>=2.0.0",
+    "scikit-learn>=1.5.0",
+    "seaborn>=0.13.0",
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "pydantic>=2.0.0",
+    "mlflow>=3.10.1",
+]
+
+[dependency-groups]
+dev = [
+    "dvc>=3.67.0",
+    "httpx>=0.27.0",
+    "pytest>=8.0.0",
+]
